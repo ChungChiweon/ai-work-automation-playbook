@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI Automation ROI &amp; Claude Prompt Caching Cost Calculator | Liam Vance</title>
+  <meta name="description" content="Calculate how many hours & dollars AI work automation saves per year, and simulate up to 90% Claude API cost savings with Prompt Caching, Model Routing & Batches API. Free, zero-signup tool in EN / KO / JA." />
+  <meta property="og:title" content="Free AI Work Automation ROI & Claude 90% Prompt Caching Calculator" />
+  <meta property="og:description" content="Interactive 3-3-3 Automation ROI Audit + Claude API Prompt Caching & Batches Cost Simulator. Free tool by Liam Vance (Lore Archive Co.)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://chungchiweon.github.io/ai-work-automation-playbook/tools.html" />
+  <meta property="og:image" content="https://chungchiweon.github.io/ai-work-automation-playbook/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #070D1F;
+      --panel: #101A34;
+      --panel-2: #162346;
+      --border: rgba(148, 163, 184, 0.22);
+      --cyan: #38BDF8;
+      --amber: #F59E0B;
+      --emerald: #10B981;
+      --rose: #F43F5E;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Noto Sans JP", sans-serif;
+      background: radial-gradient(circle at 18% 0%, #172554 0%, #070D1F 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 18px 80px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { color: var(--text); text-decoration: none; font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .brand span { color: var(--cyan); }
+    .lang-switch { display: flex; gap: 6px; background: rgba(15, 23, 42, 0.85); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: 12px;
+      padding: 6px 12px; border-radius: 7px; cursor: pointer; transition: all 0.15s;
+    }
+    .lang-btn.active { background: var(--cyan); color: #061326; }
+    .hero { text-align: center; margin-bottom: 28px; }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+      color: var(--emerald); background: rgba(16, 185, 129, 0.13); border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(24px, 4vw, 40px); font-weight: 900; line-height: 1.18; margin-bottom: 10px; }
+    .grad { background: linear-gradient(90deg, #38BDF8, #F59E0B, #10B981); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub { color: #CBD5E1; font-size: 15px; max-width: 700px; margin: 0 auto; }
+
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 680px; margin: 0 auto 24px; }
+    .tab-btn {
+      padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(16, 26, 52, 0.8); color: #CBD5E1; font-weight: 800; font-size: 14px;
+      cursor: pointer; transition: all 0.18s; text-align: center;
+    }
+    .tab-btn.active.t-roi {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(79, 70, 229, 0.35));
+      border-color: var(--cyan); color: #fff; box-shadow: 0 0 24px rgba(56, 189, 248, 0.2);
+    }
+    .tab-btn.active.t-claude {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.35), rgba(225, 29, 72, 0.3));
+      border-color: var(--amber); color: #fff; box-shadow: 0 0 24px rgba(245, 158, 11, 0.2);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; }
+    @media (max-width: 820px) {
+      .panel.active { grid-template-columns: 1fr; }
+      .tabs { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: rgba(16, 26, 52, 0.94); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .card h2 { font-size: 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 16px; }
+    .field-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #E2E8F0; }
+    .val-badge { color: var(--cyan); font-weight: 900; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .val-badge.amber { color: var(--amber); }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; height: 6px; }
+    .amber-range { accent-color: var(--amber) !important; }
+    select, input[type="number"] {
+      width: 100%; background: #0B132B; color: #F8FAFC; border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 9px; padding: 10px 12px; font-size: 14px; font-weight: 600;
+    }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(11, 19, 43, 0.8); padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--border); margin-top: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .toggle-row input { width: 18px; height: 18px; accent-color: var(--amber); cursor: pointer; }
+
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .kpi {
+      background: rgba(11, 19, 43, 0.9); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px;
+    }
+    .kpi.highlight { border-color: rgba(16, 185, 129, 0.6); background: rgba(16, 185, 129, 0.09); }
+    .kpi.highlight-amber { border-color: rgba(245, 158, 11, 0.6); background: rgba(245, 158, 11, 0.09); }
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-num { font-size: clamp(22px, 3vw, 30px); font-weight: 900; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-num.green { color: #34D399; }
+    .kpi-num.cyan { color: #38BDF8; }
+    .kpi-num.amber { color: #FBBF24; }
+    .kpi-sub { font-size: 12px; color: #CBD5E1; margin-top: 2px; }
+
+    .bars { margin: 16px 0; }
+    .bar-row { margin-bottom: 10px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: #CBD5E1; }
+    .bar-track { height: 12px; background: #0B132B; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .bar-before { background: linear-gradient(90deg, #64748B, #94A3B8); }
+    .bar-after-cyan { background: linear-gradient(90deg, #0284C7, #10B981); }
+    .bar-after-amber { background: linear-gradient(90deg, #F59E0B, #10B981); }
+
+    .stack-box {
+      background: #0B132B; border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px 15px; font-size: 13px; color: #E2E8F0; margin-bottom: 14px;
+    }
+    .stack-box strong { color: var(--cyan); }
+    pre.code-snip {
+      background: #060B18; border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 10px;
+      padding: 12px; font-size: 11.5px; color: #FDE68A; overflow-x: auto; line-height: 1.45; margin-bottom: 14px;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 10px; font-weight: 800; font-size: 13px;
+      text-decoration: none; border: 0; cursor: pointer; flex: 1; min-width: 140px; text-align: center;
+    }
+    .btn-x { background: #1E293B; color: #F8FAFC; border: 1px solid rgba(148, 163, 184, 0.35); }
+    .btn-x:hover { background: #334155; }
+    .btn-copy { background: rgba(56, 189, 248, 0.14); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .btn-copy:hover { background: rgba(56, 189, 248, 0.25); }
+
+    .cta-box {
+      border-radius: 14px; padding: 16px; border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.18), rgba(79, 70, 229, 0.18));
+    }
+    .cta-box.amber {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.18), rgba(225, 29, 72, 0.16));
+    }
+    .cta-title { font-weight: 900; font-size: 15px; margin-bottom: 5px; }
+    .cta-desc { font-size: 12.5px; color: #CBD5E1; margin-bottom: 11px; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-cyan { background: linear-gradient(90deg, #0284C7, #4F46E5); color: #fff; }
+    .btn-amber { background: linear-gradient(90deg, #D97706, #E11D48); color: #fff; }
+    .btn-ghost { background: rgba(15, 23, 42, 0.85); color: #E2E8F0; border: 1px solid rgba(148, 163, 184, 0.35); }
+
+    footer {
+      text-align: center; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 12.5px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="brand" href="./index.html">← <span>Liam Vance</span> AI Builder Playbook</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="en">EN ($)</button>
+        <button class="lang-btn" data-lang="ko">한국어 (₩)</button>
+        <button class="lang-btn" data-lang="ja">日本語 (¥)</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="pill" data-i18n="pill">100% FREE · ZERO SIGNUP · INSTANT BROWSER CALCULATOR</div>
+      <h1><span class="grad" data-i18n="h1">AI ROI &amp; Claude 90% Cost-Savings Calculator</span></h1>
+      <p class="sub" data-i18n="sub">Measure exact hours &amp; budget reclaimed by AI work automation (3-3-3 Audit), or simulate Claude API Prompt Caching + Smart Model Routing + Batches API cost cuts in real time.</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn t-roi active" data-tab="roi" data-i18n="tab_roi">⚡ 1. AI Work Automation ROI Calculator</button>
+      <button class="tab-btn t-claude" data-tab="claude" data-i18n="tab_claude">🧠 2. Claude Prompt Caching Cost Simulator</button>
+    </div>
+
+    <!-- TAB 1: AI WORK AUTOMATION ROI -->
+    <section id="panel-roi" class="panel active">
+      <div class="card">
+        <h2 data-i18n="roi_inputs_title">📊 Your Weekly Repetitive Work (3-3-3 Audit)</h2>
+
+        <div class="field">
+          <div class="field-head">
+            <span data-i18n="lbl_tasks">Repetitive tasks per week (emails, reports, data entry)</span>
+            <span class="val-badge" id="out_tasks">18 / wk</span>
+          </div>
+          <input type="range" id="in_tasks" min="3" max="80" value="18" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span data-i18n="lbl_mins">Average minutes per task</span>
+            <span class="val-badge" id="out_mins">35 min</span>
+          </div>
+          <input type="range" id="in_mins" min="5" max="120" step="5" value="35" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span data-i18n="lbl_auto_pct">Expected AI automation rate (70% = realistic Human-in-the-Loop)</span>
+            <span class="val-badge" id="out_auto_pct">70%</span>
+          </div>
+          <input type="range" id="in_auto_pct" min="30" max="90" step="5" value="70" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span data-i18n="lbl_rate">Hourly value of time (USD)</span>
+            <span class="val-badge" id="out_rate">$45 / hr</span>
+          </div>
+          <input type="range" id="in_rate" min="15" max="200" step="5" value="45" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span data-i18n="lbl_team">Team size adopting the workflows</span>
+            <span class="val-badge" id="out_team">1 person</span>
+          </div>
+          <input type="range" id="in_team" min="1" max="30" value="1" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="roi_results_title">🚀 Your Annual AI Automation Impact</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi highlight">
+            <div class="kpi-label" data-i18n="kpi_money">Yearly Value Reclaimed</div>
+            <div class="kpi-num green" id="res_money">$17,199</div>
+            <div class="kpi-sub" id="res_monthly">$1,433 / month</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label" data-i18n="kpi_hours">Yearly Hours Saved</div>
+            <div class="kpi-num cyan" id="res_hours">382 hrs</div>
+            <div class="kpi-sub" id="res_days">≈ 47.8 workdays / yr</div>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-meta"><span data-i18n="bar_manual">Manual Work / Week</span><span id="bar_manual_txt">10.5 hrs</span></div>
+            <div class="bar-track"><div class="bar-fill bar-before" style="width:100%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span data-i18n="bar_ai">After AI + n8n/Make / Week</span><span id="bar_ai_txt">3.2 hrs</span></div>
+            <div class="bar-track"><div class="bar-fill bar-after-cyan" id="bar_ai_fill" style="width:30%"></div></div>
+          </div>
+        </div>
+
+        <div class="stack-box" id="roi_recommendation"></div>
+
+        <div class="actions">
+          <button class="btn btn-x" id="btn_share_roi">𝕏 Share Result</button>
+          <button class="btn btn-copy" id="btn_copy_roi" data-i18n="btn_copy">📋 Copy Summary</button>
+        </div>
+
+        <div class="cta-box">
+          <div class="cta-title" data-i18n="cta1_title">Want the 6 Copy-Paste n8n JSON Workflows + 15 Prompts?</div>
+          <div class="cta-desc" data-i18n="cta1_desc">Get The AI Work Automation Playbook Pro Bundle in 12 languages — code READER30 automatically gives you 30% OFF ($20.30).</div>
+          <div class="cta-btns">
+            <a id="cta1_gumroad" class="btn btn-cyan" href="https://chungster56.gumroad.com/l/ai-work-automation-en/READER30" target="_blank" rel="noopener" data-i18n="cta1_btn">Get Book #1 Bundle (30% Off) →</a>
+            <a class="btn btn-ghost" href="https://github.com/ChungChiweon/claude-academy-cheatsheet" target="_blank" rel="noopener" data-i18n="cta_gh">Free GitHub Starter Kit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CLAUDE API PROMPT CACHING SIMULATOR -->
+    <section id="panel-claude" class="panel">
+      <div class="card">
+        <h2 data-i18n="cl_inputs_title">⚙️ Claude API Workload Parameters</h2>
+
+        <div class="field">
+          <div class="field-head">
+            <span data-i18n="lbl_model">Primary Model Strategy</span>
+          </div>
+          <select id="in_model">
+            <option value="sonnet">Claude Sonnet ($3 / $15 per 1M in/out)</option>
+            <option value="routing" selected>Smart Routing: 70% Haiku + 30% Sonnet (Recommended)</option>
+            <option value="haiku">Claude Haiku ($0.80 / $4 per 1M in/out)</option>
+            <option value="opus">Claude Opus ($15 / $75 per 1M in/out)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span data-i18n="lbl_calls">Monthly API Requests</span>
+            <span class="val-badge amber" id="out_calls">50,000 / mo</span>
+          </div>
+          <input type="range" class="amber-range" id="in_calls" min="5000" max="500000" step="5000" value="50000" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span data-i18n="lbl_static">Static Prefix Tokens (Tools + System + Policy/Docs)</span>
+            <span class="val-badge amber" id="out_static">8,000 tokens</span>
+          </div>
+          <input type="range" class="amber-range" id="in_static" min="1500" max="50000" step="500" value="8000" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span data-i18n="lbl_dyn">Dynamic User Input Tokens / Request</span>
+            <span class="val-badge amber" id="out_dyn">400 tokens</span>
+          </div>
+          <input type="range" class="amber-range" id="in_dyn" min="100" max="4000" step="100" value="400" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span data-i18n="lbl_out">Output Tokens / Request</span>
+            <span class="val-badge amber" id="out_out">350 tokens</span>
+          </div>
+          <input type="range" class="amber-range" id="in_out" min="100" max="2000" step="50" value="350" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span data-i18n="lbl_hit">Prompt Cache Hit Rate (5-min ephemeral TTL)</span>
+            <span class="val-badge amber" id="out_hit">90%</span>
+          </div>
+          <input type="range" class="amber-range" id="in_hit" min="40" max="98" step="2" value="90" />
+        </div>
+
+        <label class="toggle-row">
+          <span data-i18n="lbl_batch">Enable Message Batches API (Async within 24h → extra 50% OFF)</span>
+          <input type="checkbox" id="in_batch" />
+        </label>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="cl_results_title">📉 Monthly &amp; Yearly API Savings</h2>
+
+        <div class="kpi-grid">
+          <div class="kpi highlight-amber">
+            <div class="kpi-label" data-i18n="kpi_cl_save">Yearly API Savings</div>
+            <div class="kpi-num amber" id="cl_save_yr">$16,956</div>
+            <div class="kpi-sub" id="cl_save_pct">77% cost reduction</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label" data-i18n="kpi_cl_opt">Optimized Monthly Bill</div>
+            <div class="kpi-num green" id="cl_opt_mo">$419 / mo</div>
+            <div class="kpi-sub" id="cl_base_mo">Down from $1,832 / mo</div>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-meta"><span data-i18n="bar_cl_base">Uncached Sonnet Baseline</span><span id="bar_cl_base_txt">$1,832</span></div>
+            <div class="bar-track"><div class="bar-fill bar-before" style="width:100%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span data-i18n="bar_cl_opt">With Caching + Routing</span><span id="bar_cl_opt_txt">$419</span></div>
+            <div class="bar-track"><div class="bar-fill bar-after-amber" id="bar_cl_fill" style="width:23%"></div></div>
+          </div>
+        </div>
+
+        <pre class="code-snip">// Prefix Rule: Static Tools → System → Docs FIRST, User Input LAST
+"system": [
+  { "type": "text", "text": SYSTEM_RULES },
+  { "type": "text", "text": STATIC_DOCS, "cache_control": { "type": "ephemeral" } }
+]</pre>
+
+        <div class="actions">
+          <button class="btn btn-x" id="btn_share_cl">𝕏 Share Savings</button>
+          <button class="btn btn-copy" id="btn_copy_cl" data-i18n="btn_copy">📋 Copy Summary</button>
+        </div>
+
+        <div class="cta-box amber">
+          <div class="cta-title" data-i18n="cta3_title">Studying for Claude Academy, Claude Code &amp; MCP?</div>
+          <div class="cta-desc" data-i18n="cta3_desc">Grab our Unofficial Claude Academy &amp; Certification Study Guide (50 original practice Q&amp;As + Python Lab + 1-Page Cheatsheet, not affiliated with Anthropic PBC).</div>
+          <div class="cta-btns">
+            <a id="cta3_gumroad" class="btn btn-amber" href="https://chungster56.gumroad.com/l/claude-academy-guide-en/READER30" target="_blank" rel="noopener" data-i18n="cta3_btn">Claude Study Bundle (30% Off) →</a>
+            <a class="btn btn-ghost" href="https://github.com/ChungChiweon/claude-academy-cheatsheet" target="_blank" rel="noopener" data-i18n="cta_gh_cheat">Free 1-Page Cheatsheet →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Lore Archive Co. · Authored by Liam Vance · Independent Publisher (Not affiliated with Anthropic PBC) ·
+      <a href="./index.html">All 3 Books (12 Languages)</a> ·
+      <a href="https://github.com/ChungChiweon/claude-academy-cheatsheet" target="_blank" rel="noopener">Free GitHub Cheatsheet</a>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        pill: "100% FREE · ZERO SIGNUP · INSTANT BROWSER CALCULATOR",
+        h1: "AI ROI & Claude 90% Cost-Savings Calculator",
+        sub: "Measure exact hours & budget reclaimed by AI work automation (3-3-3 Audit), or simulate Claude API Prompt Caching + Smart Model Routing + Batches API cost cuts in real time.",
+        tab_roi: "⚡ 1. AI Work Automation ROI Calculator",
+        tab_claude: "🧠 2. Claude Prompt Caching Cost Simulator",
+        roi_inputs_title: "📊 Your Weekly Repetitive Work (3-3-3 Audit)",
+        lbl_tasks: "Repetitive tasks per week (emails, reports, data entry)",
+        lbl_mins: "Average minutes per task",
+        lbl_auto_pct: "Expected AI automation rate (70% = realistic Human-in-the-Loop)",
+        lbl_rate: "Hourly value of time ($ USD)",
+        lbl_team: "Team size adopting the workflows",
+        roi_results_title: "🚀 Your Annual AI Automation Impact",
+        kpi_money: "Yearly Value Reclaimed",
+        kpi_hours: "Yearly Hours Saved",
+        bar_manual: "Manual Work / Week",
+        bar_ai: "After AI + n8n/Make / Week",
+        btn_copy: "📋 Copy Summary",
+        cta1_title: "Want the 6 Copy-Paste n8n JSON Workflows + 15 Prompts?",
+        cta1_desc: "Get The AI Work Automation Playbook Pro Bundle in 12 languages — code READER30 automatically gives you 30% OFF ($20.30).",
+        cta1_btn: "Get Book #1 Bundle (30% Off) →",
+        cta_gh: "Free GitHub Starter Kit",
+        cl_inputs_title: "⚙️ Claude API Workload Parameters",
+        lbl_model: "Primary Model Strategy",
+        lbl_calls: "Monthly API Requests",
+        lbl_static: "Static Prefix Tokens (Tools + System + Policy/Docs)",
+        lbl_dyn: "Dynamic User Input Tokens / Request",
+        lbl_out: "Output Tokens / Request",
+        lbl_hit: "Prompt Cache Hit Rate (5-min ephemeral TTL)",
+        lbl_batch: "Enable Message Batches API (Async within 24h → extra 50% OFF)",
+        cl_results_title: "📉 Monthly & Yearly API Savings",
+        kpi_cl_save: "Yearly API Savings",
+        kpi_cl_opt: "Optimized Monthly Bill",
+        bar_cl_base: "Uncached Baseline (No Caching)",
+        bar_cl_opt: "Optimized (Caching + Routing)",
+        cta3_title: "Studying for Claude Academy, Claude Code & MCP?",
+        cta3_desc: "Grab our Unofficial Claude Academy & Certification Study Guide (50 original practice Q&As + Python Lab + 1-Page Cheatsheet, not affiliated with Anthropic PBC).",
+        cta3_btn: "Claude Study Bundle (30% Off) →",
+        cta_gh_cheat: "Free 1-Page Cheatsheet →",
+        gum1: "https://chungster56.gumroad.com/l/ai-work-automation-en/READER30",
+        gum3: "https://chungster56.gumroad.com/l/claude-academy-guide-en/READER30",
+        curr: (usd) => "$" + Math.round(usd).toLocaleString("en-US"),
+        mo: "/ month",
+        wk: "/ wk",
+        min: "min",
+        hr: "/ hr",
+        hrs: "hrs",
+        days: (d) => `≈ ${d} full workdays / yr`,
+        people: (n) => n === 1 ? "1 person" : `${n} people`,
+        rec: (hrsYr) => hrsYr > 500
+          ? "<strong>Recommended Stack (Team Scale):</strong> Self-hosted n8n + Claude Haiku/Sonnet API + Notion 3-Master-DB + PII Masking JS node."
+          : "<strong>Recommended Stack (Solo/Small Team):</strong> ChatGPT/Claude Projects + Make/n8n Free Tier + 15 Strict-JSON IPVA Prompts."
+      },
+      ko: {
+        pill: "100% 무료 · 로그인 불필요 · 실시간 브라우저 계산기",
+        h1: "AI 업무 자동화 ROI & 클로드 API 90% 비용 절감 시뮬레이터",
+        sub: "매주 반복 업무를 자동화했을 때 아끼는 시간·연봉 환산 가치를 계산하고, Claude API Prompt Caching + 모델 라우팅 + Batches API 절감액을 즉시 확인하세요.",
+        tab_roi: "⚡ 1. AI 업무 자동화 ROI 계산기",
+        tab_claude: "🧠 2. 클로드 Prompt Caching 비용 시뮬레이터",
+        roi_inputs_title: "📊 주간 반복 업무 진단 (3-3-3 감사)",
+        lbl_tasks: "주당 반복 업무 횟수 (이메일, 보고서, 데이터 정리)",
+        lbl_mins: "업무 1건당 평균 소요 시간",
+        lbl_auto_pct: "예상 AI 자동화율 (70% = 현실적 Human-in-the-Loop)",
+        lbl_rate: "시간당 인건비 / 시급 가치 (원화 환산 적용)",
+        lbl_team: "자동화를 도입할 팀 인원 수",
+        roi_results_title: "🚀 연간 AI 업무 자동화 기대 효과",
+        kpi_money: "연간 환산 절감 가치",
+        kpi_hours: "연간 절약 시간",
+        bar_manual: "자동화 전 주간 수작업",
+        bar_ai: "AI + n8n/Make 도입 후",
+        btn_copy: "📋 결과 복사",
+        cta1_title: "복붙 즉시 실행되는 n8n JSON 6종 + 실전 프롬프트 15종이 필요하신가요?",
+        cta1_desc: "《AI 업무 자동화 플레이북》 Pro 번들 — 코드 READER30 자동 적용으로 30% 즉시 할인됩니다.",
+        cta1_btn: "1권 한국어 Pro 번들 (30% 할인) →",
+        cta_gh: "무료 GitHub 치트시트/코드",
+        cl_inputs_title: "⚙️ Claude API 트래픽 설정",
+        lbl_model: "모델 라우팅 전략",
+        lbl_calls: "월간 API 호출 수",
+        lbl_static: "고정 프롬프트/문서 토큰 (Tools + System + 정책문서)",
+        lbl_dyn: "요청당 가변 사용자 입력 토큰",
+        lbl_out: "요청당 출력 토큰",
+        lbl_hit: "Prompt Cache 히트율 (5분 TTL)",
+        lbl_batch: "Message Batches API 적용 (24시간 비동기 처리 → 추가 50% 할인)",
+        cl_results_title: "📉 월간·연간 Claude API 비용 절감액",
+        kpi_cl_save: "연간 API 절감액",
+        kpi_cl_opt: "최적화 후 월간 비용",
+        bar_cl_base: "캐싱 미적용 기준 비용",
+        bar_cl_opt: "Prompt Caching + 라우팅 적용",
+        cta3_title: "클로드 아카데미·Claude Code·MCP 실전 마스터를 준비 중이신가요?",
+        cta3_desc: "《클로드 아카데미 & 자격증 완전 정복 (비공식 가이드)》 — 오리지널 모의고사 50제 + 파이썬 실습 코드 + 1장 치트시트 포함 (Anthropic 비제휴 독립 가이드).",
+        cta3_btn: "3권 클로드 가이드 (30% 할인) →",
+        cta_gh_cheat: "무료 1장 치트시트 받기 →",
+        gum1: "https://chungster56.gumroad.com/l/ai-work-automation-ko/READER30",
+        gum3: "https://chungster56.gumroad.com/l/claude-academy-guide-ko/READER30",
+        curr: (usd) => "₩" + Math.round(usd * 1400).toLocaleString("ko-KR"),
+        mo: "/ 월",
+        wk: "회 / 주",
+        min: "분",
+        hr: "/ 시간",
+        hrs: "시간",
+        days: (d) => `≈ 연간 ${d} 근무일 절약`,
+        people: (n) => `${n}명`,
+        rec: (hrsYr) => hrsYr > 500
+          ? "<strong>추천 스택 (팀 단위):</strong> 셀프호스팅 n8n + Claude Haiku/Sonnet API + Notion 3-Master-DB + PII 개인정보 마스킹 JS 노드."
+          : "<strong>추천 스택 (개인/소규모):</strong> ChatGPT/Claude Projects + Make/n8n 무료 플랜 + IPVA 구조화 JSON 프롬프트 15종."
+      },
+      ja: {
+        pill: "100%無料 · 登録不要 · ブラウザ即時シミュレーター",
+        h1: "AI業務自動化ROI ＆ Claude 90%コスト削減シミュレーター",
+        sub: "毎週の定型業務を自動化した際の年間削減時間・金額を計算し、Claude APIのPrompt Caching＋モデルルーティング＋Batches APIの削減額をリアルタイム算出します。",
+        tab_roi: "⚡ 1. AI業務自動化 ROI計算機",
+        tab_claude: "🧠 2. Claude Prompt Caching 削減シミュレーター",
+        roi_inputs_title: "📊 週次の定型業務チェック（3-3-3監査）",
+        lbl_tasks: "週あたりの定型業務回数（メール・報告書・転記など）",
+        lbl_mins: "1回あたりの平均所要時間",
+        lbl_auto_pct: "AI自動化率の目安（70%＝現実的なHuman-in-the-Loop）",
+        lbl_rate: "時間あたりの人件費単価（円換算）",
+        lbl_team: "導入するチーム人数",
+        roi_results_title: "🚀 年間AI業務自動化の導入効果",
+        kpi_money: "年間削減コスト換算",
+        kpi_hours: "年間削減時間",
+        bar_manual: "導入前の週次手作業",
+        bar_ai: "AI + n8n/Make 導入後",
+        btn_copy: "📋 結果をコピー",
+        cta1_title: "コピペ即稼働のn8n JSON 6種＋プロンプト15選が必要ですか？",
+        cta1_desc: "『AI業務自動化プレイブック』Proバンドル — クーポン READER30 自動適用で30%OFF！",
+        cta1_btn: "第1巻 日本語Proバンドル (30%OFF) →",
+        cta_gh: "無料GitHubチートシート",
+        cl_inputs_title: "⚙️ Claude API 利用パラメータ",
+        lbl_model: "モデルルーティング戦略",
+        lbl_calls: "月間APIリクエスト数",
+        lbl_static: "固定プレフィックス（Tools + System + 規定文書）",
+        lbl_dyn: "リクエスト毎の可変ユーザー入力トークン",
+        lbl_out: "リクエスト毎の出力トークン",
+        lbl_hit: "Prompt Cache ヒット率（5分TTL）",
+        lbl_batch: "Message Batches APIを有効化（24時間非同期 → さらに50%OFF）",
+        cl_results_title: "📉 月間・年間 Claude API 削減額",
+        kpi_cl_save: "年間APIコスト削減額",
+        kpi_cl_opt: "最適化後の月額コスト",
+        bar_cl_base: "キャッシュ未使用（基準）",
+        bar_cl_opt: "Prompt Caching + ルーティング後",
+        cta3_title: "Claude Academy・Claude Code・MCPを最短で習得しませんか？",
+        cta3_desc: "『Claude Academy ＆ 認定試験対策 非公式ガイド』— オリジナル模擬問題50問＋Pythonラボ＋1枚チートシート付（Anthropic社とは無関係の独立ガイド）。",
+        cta3_btn: "第3巻 Claude対策バンドル (30%OFF) →",
+        cta_gh_cheat: "無料1枚チートシート →",
+        gum1: "https://chungster56.gumroad.com/l/ai-work-automation-ja/READER30",
+        gum3: "https://chungster56.gumroad.com/l/claude-academy-guide-ja/READER30",
+        curr: (usd) => "¥" + Math.round(usd * 155).toLocaleString("ja-JP"),
+        mo: "/ 月",
+        wk: "回 / 週",
+        min: "分",
+        hr: "/ 時間",
+        hrs: "時間",
+        days: (d) => `≈ 年間 ${d} 営業日分を創出`,
+        people: (n) => `${n}名`,
+        rec: (hrsYr) => hrsYr > 500
+          ? "<strong>推奨スタック（チーム規模）：</strong>セルフホストn8n + Claude Haiku/Sonnet API + Notion 3-Master-DB + PIIマスキングJSノード。"
+          : "<strong>推奨スタック（個人・小規模）：</strong>ChatGPT/Claude Projects + Make/n8n無料枠 + 構造化JSON IPVAプロンプト15選。"
+      }
+    };
+
+    const PRICING = {
+      sonnet:  { in: 3.0,  out: 15.0 },
+      haiku:   { in: 0.8,  out: 4.0  },
+      opus:    { in: 15.0, out: 75.0 },
+      routing: { in: 0.7 * 0.8 + 0.3 * 3.0, out: 0.7 * 4.0 + 0.3 * 15.0 }
+    };
+
+    let lang = "en";
+    let lastRoiSummary = "";
+    let lastClSummary = "";
+
+    function applyLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
+      const t = I18N[l];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        if (t[k]) el.textContent = t[k];
+      });
+      document.getElementById("cta1_gumroad").href = t.gum1;
+      document.getElementById("cta3_gumroad").href = t.gum3;
+      calcROI();
+      calcClaude();
+    }
+
+    function calcROI() {
+      const t = I18N[lang];
+      const tasks = +document.getElementById("in_tasks").value;
+      const mins = +document.getElementById("in_mins").value;
+      const pct = +document.getElementById("in_auto_pct").value;
+      const rate = +document.getElementById("in_rate").value;
+      const team = +document.getElementById("in_team").value;
+
+      document.getElementById("out_tasks").textContent = `${tasks} ${t.wk}`;
+      document.getElementById("out_mins").textContent = `${mins} ${t.min}`;
+      document.getElementById("out_auto_pct").textContent = `${pct}%`;
+      document.getElementById("out_rate").textContent = `${t.curr(rate)} ${t.hr}`;
+      document.getElementById("out_team").textContent = t.people(team);
+
+      const wkHrsManual = (tasks * mins / 60) * team;
+      const wkHrsSaved = wkHrsManual * (pct / 100);
+      const wkHrsAfter = wkHrsManual - wkHrsSaved;
+      const yrHrsSaved = wkHrsSaved * 50;
+      const yrMoney = yrHrsSaved * rate;
+
+      document.getElementById("res_money").textContent = t.curr(yrMoney);
+      document.getElementById("res_monthly").textContent = `${t.curr(yrMoney / 12)} ${t.mo}`;
+      document.getElementById("res_hours").textContent = `${Math.round(yrHrsSaved).toLocaleString()} ${t.hrs}`;
+      document.getElementById("res_days").textContent = t.days((yrHrsSaved / 8).toFixed(1));
+
+      document.getElementById("bar_manual_txt").textContent = `${wkHrsManual.toFixed(1)} ${t.hrs}`;
+      document.getElementById("bar_ai_txt").textContent = `${wkHrsAfter.toFixed(1)} ${t.hrs}`;
+      document.getElementById("bar_ai_fill").style.width = `${Math.max(6, 100 - pct)}%`;
+      document.getElementById("roi_recommendation").innerHTML = t.rec(yrHrsSaved);
+
+      lastRoiSummary = `AI Work Automation ROI: ${Math.round(yrHrsSaved)} hrs/yr saved (${t.curr(yrMoney)}/yr value reclaimed at ${pct}% automation across ${team} person(s)). Try the free calculator: https://chungchiweon.github.io/ai-work-automation-playbook/tools.html`;
+    }
+
+    function calcClaude() {
+      const t = I18N[lang];
+      const model = document.getElementById("in_model").value;
+      const calls = +document.getElementById("in_calls").value;
+      const staticTok = +document.getElementById("in_static").value;
+      const dynTok = +document.getElementById("in_dyn").value;
+      const outTok = +document.getElementById("in_out").value;
+      const hitRate = +document.getElementById("in_hit").value / 100;
+      const useBatch = document.getElementById("in_batch").checked;
+
+      document.getElementById("out_calls").textContent = `${calls.toLocaleString()} / mo`;
+      document.getElementById("out_static").textContent = `${staticTok.toLocaleString()} tokens`;
+      document.getElementById("out_dyn").textContent = `${dynTok.toLocaleString()} tokens`;
+      document.getElementById("out_out").textContent = `${outTok.toLocaleString()} tokens`;
+      document.getElementById("out_hit").textContent = `${Math.round(hitRate * 100)}%`;
+
+      // Baseline: uncached Sonnet (or Opus if Opus selected)
+      const baseP = model === "opus" ? PRICING.opus : (model === "haiku" ? PRICING.haiku : PRICING.sonnet);
+      const baseInCost = (calls * (staticTok + dynTok) / 1e6) * baseP.in;
+      const baseOutCost = (calls * outTok / 1e6) * baseP.out;
+      const baseMo = baseInCost + baseOutCost;
+
+      // Optimized: selected model + prompt caching (cache read = 0.1x, cache write = 1.25x)
+      const optP = PRICING[model];
+      const cachedReadCost = (calls * hitRate * staticTok / 1e6) * (optP.in * 0.10);
+      const cachedWriteCost = (calls * (1 - hitRate) * staticTok / 1e6) * (optP.in * 1.25);
+      const dynCost = (calls * dynTok / 1e6) * optP.in;
+      const optOutCost = (calls * outTok / 1e6) * optP.out;
+      let optMo = cachedReadCost + cachedWriteCost + dynCost + optOutCost;
+      if (useBatch) optMo *= 0.5;
+
+      const saveMo = Math.max(0, baseMo - optMo);
+      const saveYr = saveMo * 12;
+      const savePct = baseMo > 0 ? Math.round((saveMo / baseMo) * 100) : 0;
+
+      document.getElementById("cl_save_yr").textContent = t.curr(saveYr);
+      document.getElementById("cl_save_pct").textContent = `${savePct}% cost reduction`;
+      document.getElementById("cl_opt_mo").textContent = `${t.curr(optMo)} ${t.mo}`;
+      document.getElementById("cl_base_mo").textContent = `${t.curr(baseMo)} ${t.mo} → ${t.curr(optMo)} ${t.mo}`;
+      document.getElementById("bar_cl_base_txt").textContent = t.curr(baseMo);
+      document.getElementById("bar_cl_opt_txt").textContent = t.curr(optMo);
+      document.getElementById("bar_cl_fill").style.width = `${Math.max(5, Math.min(100, (optMo / Math.max(baseMo, 0.01)) * 100))}%`;
+
+      lastClSummary = `Claude API Prompt Caching + Routing cut our simulated bill by ${savePct}% — saving ${t.curr(saveYr)}/yr (${t.curr(baseMo)}/mo → ${t.curr(optMo)}/mo). Free simulator: https://chungchiweon.github.io/ai-work-automation-playbook/tools.html`;
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      document.getElementById("panel-" + b.dataset.tab).classList.add("active");
+    }));
+
+    ["in_tasks", "in_mins", "in_auto_pct", "in_rate", "in_team"].forEach(id =>
+      document.getElementById(id).addEventListener("input", calcROI)
+    );
+    ["in_model", "in_calls", "in_static", "in_dyn", "in_out", "in_hit", "in_batch"].forEach(id =>
+      document.getElementById(id).addEventListener("input", calcClaude)
+    );
+    document.getElementById("in_batch").addEventListener("change", calcClaude);
+
+    document.getElementById("btn_share_roi").addEventListener("click", () => {
+      window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(lastRoiSummary), "_blank");
+    });
+    document.getElementById("btn_share_cl").addEventListener("click", () => {
+      window.open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(lastClSummary), "_blank");
+    });
+    function copyText(txt, btn) {
+      navigator.clipboard.writeText(txt).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "✅ Copied!";
+        setTimeout(() => btn.textContent = orig, 1500);
+      });
+    }
+    document.getElementById("btn_copy_roi").addEventListener("click", function() { copyText(lastRoiSummary, this); });
+    document.getElementById("btn_copy_cl").addEventListener("click", function() { copyText(lastClSummary, this); });
+
+    // Auto-detect browser language (ko/ja/en)
+    const navLang = (navigator.language || "en").toLowerCase();
+    if (navLang.startsWith("ko")) applyLang("ko");
+    else if (navLang.startsWith("ja")) applyLang("ja");
+    else applyLang("en");
+  </script>
+</body>
+</html>
